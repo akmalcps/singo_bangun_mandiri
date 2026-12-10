@@ -20,14 +20,10 @@ import {
   m,
 } from "motion/react";
 import {
-  ArrowRight,
+  ArrowDown,
   BadgeCheck,
-  Building2,
-  Compass,
-  Hammer,
   Headphones,
   ShieldCheck,
-  type LucideIcon,
 } from "lucide-react";
 import { HERO_TRUST_POINTS, SITE_CONFIG } from "@/data/sbmData";
 
@@ -58,7 +54,6 @@ type SbmProjectTabId = "desain" | "bangun" | "renovasi";
 interface SbmProjectTab {
   id: SbmProjectTabId;
   label: string;
-  icon: LucideIcon;
   /** Tiga baris headline (baris terakhir berwarna Merah SBM #E11D2E) */
   title: [string, string, string];
   boardImage: string;
@@ -69,7 +64,6 @@ const PROJECT_TABS: SbmProjectTab[] = [
   {
     id: "desain",
     label: "Desain",
-    icon: Compass,
     title: ["Desain", "Arsitektur", "Siap Bangun."],
     boardImage: "/images/desain-sbm.jpg",
     boardAlt: "Visualisasi desain 3D rumah modern 2 lantai oleh SBM Kontraktor",
@@ -77,7 +71,6 @@ const PROJECT_TABS: SbmProjectTab[] = [
   {
     id: "bangun",
     label: "Bangun Baru",
-    icon: Building2,
     title: ["Wujudkan", "Rumah Impian", "Sesuai Budget."],
     boardImage: SITE_CONFIG.heroImage,
     boardAlt: SITE_CONFIG.heroImageAlt,
@@ -85,11 +78,9 @@ const PROJECT_TABS: SbmProjectTab[] = [
   {
     id: "renovasi",
     label: "Renovasi",
-    icon: Hammer,
     title: ["Renovasi", "Lebih Lega", "Tanpa Drama."],
-    boardImage:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    boardAlt: "Hasil renovasi rumah modern lega dan terang di Malang",
+    boardImage: "/images/renovasi-sbm.jpg",
+    boardAlt: "Foto proyek renovasi struktur rumah 2 lantai oleh SBM Kontraktor Malang",
   },
 ];
 
@@ -252,7 +243,7 @@ const WorkshopLight = memo(function WorkshopLight({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const flagsRef = useRef({ reduceMotion, finePointer });
-  const syncRef = useRef<() => void>(() => {});
+  const syncRef = useRef<() => void>(() => { });
 
   useEffect(() => {
     flagsRef.current = { reduceMotion, finePointer };
@@ -263,7 +254,7 @@ const WorkshopLight = memo(function WorkshopLight({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    let teardown = () => {};
+    let teardown = () => { };
 
     const setup = () => {
       const gl = canvas.getContext("webgl2", {
@@ -271,21 +262,21 @@ const WorkshopLight = memo(function WorkshopLight({
         alpha: false,
         powerPreference: "low-power",
       });
-      if (!gl) return () => {};
+      if (!gl) return () => { };
 
       const vertex = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
       const fragment = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
       const program = gl.createProgram();
       const vao = gl.createVertexArray();
 
-      if (!vertex || !fragment || !program) return () => {};
+      if (!vertex || !fragment || !program) return () => { };
 
       gl.attachShader(program, vertex);
       gl.attachShader(program, fragment);
       gl.linkProgram(program);
 
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        return () => {};
+        return () => { };
       }
 
       gl.useProgram(program);
@@ -414,7 +405,7 @@ const WorkshopLight = memo(function WorkshopLight({
 
       return () => {
         stop();
-        syncRef.current = () => {};
+        syncRef.current = () => { };
         resizeObserver.disconnect();
         viewObserver.disconnect();
         document.removeEventListener("visibilitychange", sync);
@@ -430,7 +421,7 @@ const WorkshopLight = memo(function WorkshopLight({
     const handleLost = (event: Event) => {
       event.preventDefault();
       teardown();
-      teardown = () => {};
+      teardown = () => { };
     };
 
     const handleRestored = () => {
@@ -792,11 +783,10 @@ export function ForgeHero() {
                             duration: 0.72,
                             ease: EASE_OUT,
                           }}
-                          className={`block ${
-                            index === currentTab.title.length - 1
-                              ? "text-[#E11D2E]"
-                              : "text-[#F9FAFB]"
-                          }`}
+                          className={`block ${index === currentTab.title.length - 1
+                            ? "text-[#E11D2E]"
+                            : "text-[#F9FAFB]"
+                            }`}
                         >
                           <RollingLine text={line} delay={index * 0.07} />
                         </m.span>
@@ -809,7 +799,7 @@ export function ForgeHero() {
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.38, duration: 0.6, ease: EASE_OUT }}
-                    className="mt-6 max-w-[30rem] text-[15px] leading-[1.68] text-gray-300 sm:text-[16.5px]"
+                    className="mt-6 max-w-[30rem] text-justify text-[15px] leading-[1.68] text-gray-300 sm:text-[16.5px]"
                   >
                     Partner bangun &amp; renovasi rumah di Malang Raya bersama{" "}
                     <strong className="font-semibold text-white">
@@ -831,17 +821,21 @@ export function ForgeHero() {
                       className="sbm-fg-sheen group relative inline-flex h-[52px] items-center gap-2.5 overflow-hidden rounded-[16px] bg-[#E11D2E] pl-5 pr-4 text-[15px] font-semibold text-white shadow-[0_14px_32px_-12px_rgba(225,29,46,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#DC2626] sm:pl-6 sm:pr-5"
                     >
                       <span className="relative">Jadwalkan Survey Gratis</span>
-                      <ArrowRight
+                      <ArrowDown
                         aria-hidden="true"
-                        className="relative h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-1"
+                        className="relative h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5"
                       />
                     </a>
 
                     <a
                       href="#layanan"
-                      className="inline-flex h-[52px] items-center rounded-[16px] border border-white/30 px-5 text-[15px] font-medium text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#0B0F19] sm:px-6"
+                      className="group inline-flex h-[52px] items-center gap-2 rounded-[16px] border border-white/30 pl-5 pr-4 text-[15px] font-medium text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#0B0F19] sm:pl-6 sm:pr-5"
                     >
-                      Lihat Layanan Kami
+                      <span>Lihat Layanan Kami</span>
+                      <ArrowDown
+                        aria-hidden="true"
+                        className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-y-0.5"
+                      />
                     </a>
                   </m.div>
                 </div>
@@ -889,11 +883,10 @@ export function ForgeHero() {
                     aria-label="Pilih jenis proyek konstruksi"
                     onKeyDown={handlePickerKeyDown}
                     onPointerLeave={() => setPeekId(null)}
-                    className="flex gap-1 overflow-x-auto rounded-[14px] border border-white/10 bg-[#141925] p-1 [scrollbar-width:none]"
+                    className="flex gap-1 overflow-x-auto rounded-full border border-white/10 bg-[#141925] p-1 [scrollbar-width:none]"
                   >
                     {PROJECT_TABS.map((tab, index) => {
                       const isActive = tab.id === projectId;
-                      const Icon = tab.icon;
 
                       return (
                         <button
@@ -911,7 +904,7 @@ export function ForgeHero() {
                               setPeekId(tab.id === projectId ? null : tab.id);
                             }
                           }}
-                          className={`relative flex h-10 flex-1 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-3.5 text-[13px] font-semibold transition-colors duration-200 ${
+                          className={`relative flex h-10 flex-1 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-[13px] font-semibold transition-colors duration-200 ${
                             isActive
                               ? "text-white"
                               : "text-gray-300/80 hover:text-white"
@@ -925,14 +918,9 @@ export function ForgeHero() {
                                 stiffness: 380,
                                 damping: 32,
                               }}
-                              className="absolute inset-0 rounded-[10px] bg-[#E11D2E]"
+                              className="absolute inset-0 rounded-full bg-[#E11D2E]/90"
                             />
                           )}
-                          <Icon
-                            aria-hidden="true"
-                            className="relative h-4 w-4 shrink-0"
-                            strokeWidth={1.9}
-                          />
                           <span className="relative">{tab.label}</span>
                         </button>
                       );

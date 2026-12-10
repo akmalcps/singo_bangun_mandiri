@@ -4,12 +4,10 @@ import React, { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   Check,
   ChevronDown,
   Clock,
   Compass,
-  Hammer,
   HardHat,
   Layers,
   MapPin,
@@ -30,7 +28,6 @@ import {
   WORKFLOW_STEPS,
   getWhatsAppUrl,
   type AdvantageItem,
-  type ServiceItem,
 } from "@/data/sbmData";
 
 // =============================================================================
@@ -51,21 +48,8 @@ function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
 }
 
 // =============================================================================
-// HELPER IKON LAYANAN & KEUNGGULAN
+// HELPER IKON KEUNGGULAN
 // =============================================================================
-
-function ServiceIcon({ type }: { type: ServiceItem["icon"] }) {
-  switch (type) {
-    case "design":
-      return <Compass className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
-    case "build":
-      return (
-        <Building2 className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-      );
-    case "renovation":
-      return <Hammer className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />;
-  }
-}
 
 function AdvantageIcon({ type }: { type: AdvantageItem["icon"] }) {
   switch (type) {
@@ -158,27 +142,16 @@ export default function LandingPage() {
                         isFeatured ? "p-7 sm:p-8 lg:py-9" : "p-6 sm:p-7"
                       }`}
                     >
-                      {/* Baris Atas: Ikon Kaca & Badge Featured */}
-                      <div className="flex items-center justify-between gap-3">
-                        <span
-                          className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border backdrop-blur-md ${
-                            isFeatured
-                              ? "border-white/30 bg-[#E11D2E] text-white shadow-lg shadow-[#E11D2E]/35"
-                              : "border-white/20 bg-white/10 text-white"
-                          }`}
-                        >
-                          <ServiceIcon type={service.icon} />
-                        </span>
-
-                        {service.badgeText && (
+                      {service.badgeText && (
+                        <div className="mb-4">
                           <span className="inline-flex items-center rounded-full bg-[#E11D2E] px-3.5 py-1 text-xs font-bold tracking-wide text-white shadow-lg shadow-[#E11D2E]/40">
                             {service.badgeText}
                           </span>
-                        )}
-                      </div>
+                        </div>
+                      )}
 
                       {/* Judul Besar Tegas (Model Custom RAB, Tanpa Harga Fiktif) */}
-                      <div className="mt-6">
+                      <div>
                         <h3 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-[2.25rem]">
                           {service.shortTitle}
                         </h3>
@@ -281,7 +254,7 @@ export default function LandingPage() {
                   <h3 className="mt-6 font-heading text-lg font-bold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-gray-300">
+                  <p className="mt-2.5 text-justify text-sm leading-relaxed text-gray-300">
                     {item.description}
                   </p>
                 </div>
@@ -325,7 +298,7 @@ export default function LandingPage() {
                   <h3 className="mt-6 font-heading text-lg font-bold text-[#111827]">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">
+                  <p className="mt-2.5 text-justify text-sm leading-relaxed text-[#4B5563]">
                     {step.description}
                   </p>
                 </li>
@@ -406,7 +379,7 @@ export default function LandingPage() {
                         aria-labelledby={`faq-trigger-${index}`}
                         className="border-t border-gray-100 px-5 pb-5 pt-3.5 text-[15px] leading-relaxed text-[#4B5563] sm:px-6"
                       >
-                        <p className="pl-7">{faq.answer}</p>
+                        <p className="pl-7 text-justify">{faq.answer}</p>
                       </div>
                     )}
                   </div>

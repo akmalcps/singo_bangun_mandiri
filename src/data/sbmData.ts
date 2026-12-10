@@ -112,10 +112,9 @@ export const SITE_CONFIG = {
   // Ganti URL Unsplash di bawah dengan foto proyek unggulan asli klien,
   // contoh: "/images/hero-rumah.jpg"
   // ---------------------------------------------------------------------------
-  heroImage:
-    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+  heroImage: "/images/bangun-baru-sbm.jpg",
   heroImageAlt:
-    "Tampak depan rumah modern minimalis hasil pembangunan profesional SBM Kontraktor Malang",
+    "Foto proyek pembangunan rumah 2 lantai modern minimalis oleh SBM Kontraktor Malang",
 
   // ---------------------------------------------------------------------------
   // FOTO LATAR SECTION LAYANAN (VITRA GLASS BACKDROP)
